@@ -6,7 +6,7 @@ Thank you for your interest in contributing! 🎉
 
 ### 1. Fork the Repository
 ```bash
-git clone https://github.com/Qyroxen/Code-Formatter.git
+git clone https://github.com/AetherCodeHQ/Code-Formatter.git
 cd Code-Formatter
 ```
 
