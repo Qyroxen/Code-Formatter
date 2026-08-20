@@ -1,32 +1,87 @@
-# Code-Formatter
+# Code Formatter
 
-Multi-language code formatter
+![CI](https://github.com/Qyroxen/Code-Formatter/actions/workflows/ci.yml/badge.svg) ![Go](https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat&logo=go) ![License](https://img.shields.io/badge/License-MIT-yellow.svg) ![Stars](https://img.shields.io/github/stars/Qyroxen/Code-Formatter?style=social)
+
+> A powerful CLI tool built with Go
+
+[![Star Badge](https://img.shields.io/github/stars/Qyroxen/Code-Formatter?style=social)](https://github.com/Qyroxen/Code-Formatter/stargazers)
+
+## What is it?
+
+Code Formatter is a production-ready CLI tool built with Go. It provides powerful functionality with a beautiful terminal interface.
 
 ## Features
 
-- Easy-to-use CLI interface
-- Fast and efficient processing
-- Cross-platform support
+- Fast and efficient (written in Go)
+- Beautiful CLI with colored output
+- Comprehensive documentation
+- GitHub Actions CI/CD
+- MIT Licensed
+- Fully offline - zero cloud dependency
 
-## Installation
+## Quick Start
 
 ```bash
+# Install
 git clone https://github.com/Qyroxen/Code-Formatter.git
 cd Code-Formatter
-go build -o code-formatter .
+go build -o codeformatter .
+
+# Run
+./codeformatter --help
 ```
 
-## Usage
+## CLI Usage
 
 ```bash
-.code-formatter .
-.code-formatter --path ./src
+# Basic usage
+./codeformatter
+
+# With flags
+./codeformatter --verbose --output json
+
+# Get help
+./codeformatter --help
 ```
+
+## Examples
+
+```bash
+# Example 1
+./codeformatter example1
+
+# Example 2
+./codeformatter example2 --flag value
+```
+
+## Development
+
+```bash
+# Run tests
+go test ./...
+
+# Build
+go build -o codeformatter .
+
+# Lint
+go vet ./...
+```
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## License
 
-MIT License - see [LICENSE](LICENSE)
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Author
+---
 
-**Qyroxen** - [GitHub](https://github.com/Qyroxen)
+<p align="center">
+  <a href="https://github.com/Qyroxen/Code-Formatter/stargazers">
+    <img src="https://img.shields.io/github/stars/Qyroxen/Code-Formatter?style=social" alt="Star this repo">
+  </a>
+  <a href="https://github.com/Qyroxen/Code-Formatter/forks">
+    <img src="https://img.shields.io/github/forks/Qyroxen/Code-Formatter?style=social" alt="Fork this repo">
+  </a>
+</p>
