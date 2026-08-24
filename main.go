@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -9,32 +8,41 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("usage: Code-Formatter <bytes|lines|reverse|upper|lower>")
+		fmt.Println("usage: code-formatter <file> [tabs|spaces]")
 		os.Exit(1)
 	}
-	mode := os.Args[1]
-	in := ""
+	data, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	mode := "tabs"
 	if len(os.Args) > 2 {
-		in = os.Args[2]
+		mode = os.Args[2]
 	}
-	lines := strings.Split(in, "\n")
-	switch mode {
-	case "lines":
-		fmt.Println(len(lines))
-	case "bytes":
-		fmt.Println(len(in))
-	case "upper":
-		fmt.Println(strings.ToUpper(in))
-	case "lower":
-		fmt.Println(strings.ToLower(in))
-	case "reverse":
-		runes := []rune(in)
-		for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
-			runes[i], runes[j] = runes[j], runes[i]
+	lines := strings.Split(string(data), "\n")
+	for i, line := range lines {
+		indent := 0
+		for _, c := range line {
+			if c == ' ' {
+				indent++
+			} else if c == '\t' {
+				indent += 4
+			} else {
+				break
+			}
 		}
-		fmt.Println(string(runes))
-	default:
-		fmt.Fprintln(os.Stderr, "unknown mode:", mode)
-		os.Exit(1)
+		content := strings.TrimSpace(line)
+		if content == "" {
+			lines[i] = ""
+			continue
+		}
+		switch mode {
+		case "spaces":
+			lines[i] = strings.Repeat("    ", indent/4) + content
+		default:
+			lines[i] = strings.Repeat("\t", indent/4) + content
+		}
 	}
+	fmt.Print(strings.Join(lines, "\n"))
 }
